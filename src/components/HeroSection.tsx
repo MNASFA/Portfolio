@@ -261,7 +261,7 @@ export default function HeroSection({ onOpenContact, onDownloadCV }: HeroSection
                       <CodeLine n={6}>
                         <span className="pl-3 text-zinc-400">&quot;location&quot;</span>
                         <span className="text-zinc-500">: </span>
-                        <span className="text-zinc-200">&quot;Casablanca / Remote&quot;</span>
+                        <span className="text-zinc-200">&quot;Casablanca&quot;</span>
                         <span className="text-zinc-500">,</span>
                       </CodeLine>
                       <CodeLine n={7}>
