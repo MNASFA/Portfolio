@@ -1,206 +1,49 @@
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap');
+@import 'tailwindcss';
 
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --color-accent: #ff4d00;
+  --color-accent-soft: #ff6a2b;
+  --color-obsidian: #09090b;
+  --color-surface: #111114;
+  --color-surface-elevated: #17171c;
 }
 
-body {
-  background-color: oklch(14.5% 0 0);
-  font-family: "Josefin Sans", sans-serif;
-  font-optical-sizing: auto;
-  font-style: normal;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #09090b;
+    color: #f4f4f6;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #09090b;
+    color: #f4f4f6;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(255, 77, 0, 0.28);
+    color: #ffffff;
+  }
 }
 
-h1 {
-  font-size: 3em;
-  line-height: 1.1;
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
 .logo{
    font-family: "Dancing Script", cursive;
 }
 
-.navbar{
-  /* font-family: "Dancing Script", cursive; */
-}
-
-.menu_icon {
-  padding-top: 12px !important;
-}
-
-.activelink{
-  position: relative;
-  padding-bottom: 8px;
-}
-
-.activelink::after{
-  content: "";
-  width: 100%;
-  height: 3px;
-  background-color: oklch(64.6% 0.222 41.116);
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  border-radius: 3px;
-}
-
-button:focus,
-button:focus-visible {
-  outline: none;
-}
-
-
-/* Hero Section css */
-.buttons button, .buttons a, .buttons i{
-  transition: all 0.3s ease-in-out;
-}
-.buttons button:hover{
-  color: oklch(98.5% 0.002 247.839);
-  border-color: oklch(98.5% 0.002 247.839);
-  cursor: pointer;
-}
-.buttons a:hover i{
-   color: oklch(98.5% 0.002 247.839);
-}
-
-/* Responsive Design - Mobile First Approach */
-
-/* Extra Small Devices (phones, 320px and up) */
-@media (max-width: 640px) {
-  .navbar{
-    padding-top: 20px;
-    padding-bottom: 30px;
-  }
-  
-  /* Ensure proper spacing on mobile */
-  .about_title h2 {
-    font-size: 2rem;
-    padding: 8px;
-  }
-  
-  .about_container .content button{
-    padding: 15px !important;
-    font-size: 18px !important;
-  }
-}
-
-/* Small Devices (tablets, 640px and up) */
-@media (min-width: 640px) and (max-width: 768px) {
-  .navbar{
-    padding-top: 25px;
-    padding-bottom: 35px;
-  }
-}
-
-/* Medium Devices (tablets, 768px and up) */
-@media (min-width: 768px) and (max-width: 1024px) {
-  .navbar{
-    padding-top: 30px;
-  }
-  
-  .about_container .content button {
-    font-size: 20px;
-  }
-}
-
-/* Large Devices (desktops, 1024px and up) */
-@media (min-width: 1024px) {
-  .navbar{
-    padding-top: 40px;
-  }
-}
-
-/* Extra Large Devices (large desktops, 1280px and up) */
-@media (min-width: 1280px) {
-  /* Additional styles for very large screens if needed */
-}
-
-/* Hero Section css */
-
-
-/* About section css */
-
-.about_title h2{
-  position: relative;
-  padding: 12px;
-}
-
-.about_title h2::after{
-  content: "";
-  width: 50%;
-  position: absolute;
-  bottom: 0;
-  left: 25%;
-  height: 4px;
-  background-color: oklch(64.6% 0.222 41.116);
-  border-radius: 5px;
-}
-
-.about_container .content button{
-  padding: 12px 60px;
-  font-size: 24px;
-  margin-top: 20px;
-  margin-right: 10px;
-  cursor: pointer;
-  transition: all 0.3s ease-in-out;
-}
-
-.about_container .content h3{
-  margin-bottom: 20px;
-}
-
-/* About section css */
-
-
-.card, .navbar a{
-  transition : all 0.5s ease-in-out
-}
-
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-slideUp {
-  animation: slideUp 0.4s ease-out forwards;
-  opacity: 0;
-}
-
-/* journey */
-
-.journey{
-  position: relative;
-}
-
-.scroll_top{
-  background-color: #f54900 !important;
-  width: auto !important;
-  height: auto !important;
-  padding: 20px 16px;
-}
-
-@media (max-width: 640px) {
-    .scroll_top{
-      padding: 8px 5px;
-    }
-    .scroll_top svg{
-      width: 18px !important;
-      height: 18px !important;
-    }
-}
