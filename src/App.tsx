@@ -11,8 +11,7 @@ import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import ContactModal from './components/ContactModal';
 
-const CV_URL =
-  'https://drive.google.com/file/d/1wSslh_4Y7JxzS4nQx6Y_IRl5OoYOr4Jo/view?usp=sharing';
+const CV_URL ='https://drive.google.com/file/d/1cP8gQpSVFpkNgHVLf0Jq4dJE31W_l9EA/view?usp=sharing';
 
 export default function App() {
   const [activeSection, setActiveSection] = useState('home');
