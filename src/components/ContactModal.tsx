@@ -25,16 +25,34 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
     window.setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSent(true);
-    window.setTimeout(() => {
-      setSent(false);
-      setName('');
-      setEmail('');
-      setMessage('');
-      onClose();
-    }, 1400);
+
+    try {
+      const response = await fetch('https://formspree.io/f/xrpqnyol', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          message,
+        }),
+      });
+
+      if (response.ok) {
+        setSent(true);
+        setName('');
+        setEmail('');
+        setMessage('');
+      } else {
+        alert('Failed to send message. Please try again.');
+      }
+    } catch {
+      alert('Something went wrong. Please try again.');
+    }
   };
 
   return (
@@ -70,7 +88,7 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
           <div className="flex min-w-0 items-center gap-2.5">
             <Mail className="h-4 w-4 shrink-0 text-[#ff4d00]" />
             <span className="truncate font-mono text-xs text-zinc-200">
-              houssam.mnasfa@gmail.com
+              houssammnasfa2@gmail.com
             </span>
           </div>
           <button
@@ -96,9 +114,6 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
           <div className="mt-6 rounded-xl border border-emerald-500/25 bg-emerald-500/10 p-6 text-center">
             <p className="font-display text-base font-semibold text-emerald-300">
               Message ready!
-            </p>
-            <p className="mt-1 text-xs text-zinc-300">
-              Connect this form to EmailJS, Formspree, or your API route when implementing.
             </p>
           </div>
         ) : (
