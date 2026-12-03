@@ -8,7 +8,7 @@ const projectFilters = ['All', 'Web Apps', '1337 / 42', 'Frontend'];
 const projectsList = [
   {
     id: 'minishell',
-    title: '42_minishell',
+    title: 'Minishell',
     category: '1337 / 42',
     featured: true,
     description:
@@ -18,7 +18,7 @@ const projectsList = [
   },
   {
     id: 'cub3d',
-    title: '42_cub3d',
+    title: 'Cub3d',
     category: '1337 / 42',
     featured: true,
     description:
@@ -28,7 +28,7 @@ const projectsList = [
   },
   {
     id: 'philosophers',
-    title: '42_philosophers',
+    title: 'Philosophers',
     category: '1337 / 42',
     featured: false,
     description:
